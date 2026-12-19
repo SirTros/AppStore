@@ -4,1096 +4,1101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#101116">
 <title>SirTros AppStore</title>
+
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 :root{
-    --bg:#101114;
-    --sidebar:#15161a;
-    --panel:#191a20;
-    --panel2:#202127;
-    --border:rgba(255,255,255,.075);
-    --text:#f4f4f6;
-    --muted:#92939e;
-    --orange:#ff8538;
-    --green:#65d69a;
+    --bg:#101116;
+    --panel:#17181f;
+    --panel2:#1d1f27;
+    --border:#ffffff12;
+    --muted:#9295a3;
+    --text:#f4f4f7;
+    --orange:#ff8738;
+    --orange2:#ffad69;
+    --radius:17px;
 }
 
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
 
 body{
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:Inter,Arial,sans-serif;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
     min-height:100vh;
     overflow-x:hidden;
 }
 
 button,input{font:inherit}
+
 button{cursor:pointer}
+
 a{color:inherit;text-decoration:none}
 
-.app{display:flex;min-height:100vh}
-
-/* SIDEBAR */
-
-.sidebar{
-    width:248px;
-    background:var(--sidebar);
-    border-right:1px solid var(--border);
+.background-glow{
     position:fixed;
-    inset:0 auto 0 0;
-    z-index:20;
-    padding:25px 17px;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:#ff8738;
+    filter:blur(180px);
+    opacity:.055;
+    pointer-events:none;
+    top:-300px;
+    left:30%;
+    z-index:-1;
+}
+
+.topbar{
+    height:76px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#101116eF;
+    backdrop-filter:blur(22px);
+    border-bottom:1px solid var(--border);
+}
+
+.topbar-inner{
+    max-width:1450px;
+    height:100%;
+    margin:auto;
+    padding:0 35px;
     display:flex;
-    flex-direction:column;
-    transition:transform .35s ease;
+    align-items:center;
+    gap:35px;
 }
 
 .brand{
     display:flex;
     align-items:center;
-    gap:12px;
-    padding:0 10px;
-    margin-bottom:39px;
+    gap:11px;
+    cursor:pointer;
+    flex-shrink:0;
+    user-select:none;
 }
 
 .brand-icon{
-    width:43px;
-    height:43px;
-    border-radius:14px;
+    width:39px;
+    height:39px;
     display:grid;
     place-items:center;
-    background:linear-gradient(145deg,#ff9b55,#e95d20);
-    color:white;
-    box-shadow:0 5px 25px #ff793633;
+    border-radius:12px;
+    background:linear-gradient(145deg,#ff9b50,#ed641d);
+    color:#17120e;
+    box-shadow:0 5px 25px #ff873830;
 }
 
-.brand-icon i{width:23px;height:23px}
+.brand-icon svg{width:21px;height:21px}
 
 .brand-name{
-    font-weight:850;
     font-size:17px;
-    letter-spacing:-.7px;
-}
-
-.brand-sub{
-    font-size:10px;
-    color:var(--muted);
-    margin-top:3px;
-    letter-spacing:1.6px;
-    text-transform:uppercase;
-}
-
-.nav-label{
-    color:#686a75;
-    font-size:10px;
     font-weight:800;
-    letter-spacing:1.5px;
-    padding:0 12px;
-    margin:0 0 10px;
+    letter-spacing:-.6px;
 }
 
-.nav{display:flex;flex-direction:column;gap:5px}
+.brand-name span{color:var(--orange)}
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
 
 .nav button{
     border:0;
     background:transparent;
-    color:#a5a6af;
-    padding:12px 13px;
-    border-radius:11px;
-    display:flex;
-    align-items:center;
-    gap:13px;
-    text-align:left;
+    color:#a5a6b0;
+    padding:11px 14px;
+    border-radius:10px;
     font-size:13px;
-    font-weight:600;
     transition:.2s;
 }
 
-.nav button i{width:18px;height:18px}
-
-.nav button:hover{
+.nav button:hover,
+.nav button.active{
     background:#ffffff0b;
     color:white;
-    transform:translateX(3px);
 }
 
-.nav button.active{
-    background:linear-gradient(90deg,#ff873022,#ff87300b);
-    color:#ff995b;
-}
-
-.sidebar-bottom{margin-top:auto}
-
-.sidebar-card{
-    background:linear-gradient(145deg,#29221f,#1d1b1b);
-    border:1px solid #ff873022;
-    border-radius:15px;
-    padding:16px;
-}
-
-.sidebar-card strong{font-size:12px}
-
-.sidebar-card p{
-    font-size:11px;
-    color:var(--muted);
-    line-height:1.6;
-    margin:8px 0 12px;
-}
-
-.sidebar-card button{
-    background:#ff8738;
-    border:0;
-    border-radius:9px;
-    padding:9px 12px;
-    color:#19110d;
-    font-size:11px;
-    font-weight:800;
-    width:100%;
-}
-
-.sidebar-footer{
-    font-size:10px;
-    color:#666873;
-    padding:20px 10px 0;
-    line-height:1.7;
-}
-
-/* MAIN */
-
-.main{
-    margin-left:248px;
-    width:calc(100% - 248px);
-    min-width:0;
-}
-
-.topbar{
-    height:76px;
-    display:flex;
-    align-items:center;
-    padding:0 38px;
-    border-bottom:1px solid var(--border);
-    background:#101114ef;
-    backdrop-filter:blur(20px);
-    position:sticky;
-    top:0;
-    z-index:15;
-    gap:20px;
-}
-
-/* OPRAVENÉ VYHLEDÁVÁNÍ */
+.nav button.active{color:var(--orange)}
 
 .search{
-    width:min(420px,50%);
+    width:min(390px,35%);
+    height:43px;
+    margin-left:auto;
     position:relative;
     display:flex;
     align-items:center;
-    flex-shrink:0;
-}
-
-.search i{
-    position:absolute;
-    left:15px;
-    top:50%;
-    transform:translateY(-50%);
-    color:#777985;
-    width:17px;
-    height:17px;
-    pointer-events:none;
-    z-index:2;
-    display:block;
-}
-
-.search input{
-    display:block;
-    width:100%;
-    height:42px;
-    background:#1b1c22;
+    background:#1b1c23;
     border:1px solid var(--border);
-    outline:none;
-    padding:0 15px 0 43px;
-    border-radius:11px;
-    color:white;
-    font-size:12px;
-    line-height:normal;
-    appearance:none;
-    -webkit-appearance:none;
+    border-radius:12px;
+    overflow:hidden;
+    flex-shrink:0;
     transition:.2s;
 }
 
-.search input:focus{
-    border-color:#ff873866;
-    box-shadow:0 0 0 3px #ff873811;
+.search:focus-within{
+    border-color:#ff873877;
+    box-shadow:0 0 0 3px #ff873814;
 }
 
-.search input::-webkit-search-cancel-button{
-    cursor:pointer;
+.search > svg{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    display:block;
+    width:17px;
+    height:17px;
+    flex:none;
+    margin:0;
+    color:#858794;
+    pointer-events:none;
 }
 
-.top-right{
-    margin-left:auto;
-    display:flex;
-    align-items:center;
-    gap:13px;
+.search input{
+    width:100%;
+    height:100%;
+    border:0;
+    outline:none;
+    background:transparent;
+    color:white;
+    padding:0 13px 0 42px;
+    font-size:12px;
 }
 
-.top-status{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    font-size:11px;
-    color:#a2a3ad;
-}
-
-.status-dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#61d79b;
-    box-shadow:0 0 10px #61d79b88;
-}
+.search input::placeholder{color:#777985}
 
 .profile{
-    width:36px;
-    height:36px;
+    width:39px;
+    height:39px;
     border-radius:12px;
-    background:linear-gradient(135deg,#ffab69,#e66a32);
+    background:#24252d;
+    border:1px solid var(--border);
     display:grid;
     place-items:center;
-    color:#23130b;
-    font-size:13px;
-    font-weight:900;
+    color:var(--orange);
+    flex-shrink:0;
 }
 
-.mobile-menu{
-    display:none;
-    border:0;
-    color:white;
-    background:transparent;
-}
+.profile svg{width:19px}
 
-/* CONTENT */
-
-.content{
-    max-width:1500px;
+main{
+    max-width:1450px;
     margin:auto;
-    padding:32px 38px 70px;
+    padding:32px 35px 70px;
 }
 
-.page{
-    display:none;
-    animation:pageIn .38s cubic-bezier(.2,.8,.2,1);
-}
-
+.page{display:none;animation:pageIn .35s ease}
 .page.active{display:block}
 
 @keyframes pageIn{
-    from{opacity:0;transform:translateY(12px)}
+    from{opacity:0;transform:translateY(9px)}
     to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+    min-height:340px;
+    border-radius:25px;
+    padding:55px 58px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(ellipse at 82% 50%,#ff873829,transparent 45%),
+        linear-gradient(115deg,#22232b,#17181f 65%,#211b19);
+    border:1px solid #ffffff12;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:610px;
+    position:relative;
+    z-index:2;
 }
 
 .eyebrow{
     color:var(--orange);
+    font-size:11px;
+    font-weight:800;
     text-transform:uppercase;
     letter-spacing:2px;
-    font-size:10px;
-    font-weight:800;
-    margin-bottom:12px;
-}
-
-h1{
-    font-size:34px;
-    letter-spacing:-1.7px;
-    margin:0;
-    font-weight:850;
-}
-
-.page-description{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.7;
-    margin-top:9px;
-}
-
-.section-heading{
-    display:flex;
-    align-items:end;
-    justify-content:space-between;
-    margin:35px 0 17px;
-    gap:15px;
-}
-
-.section-heading h2{
-    margin:0;
-    font-size:18px;
-    letter-spacing:-.5px;
-}
-
-.section-heading p{
-    margin:6px 0 0;
-    color:var(--muted);
-    font-size:11px;
-}
-
-.text-button{
-    color:#ff9b61;
-    background:transparent;
-    border:0;
-    font-size:11px;
-    font-weight:700;
-}
-
-/* HERO */
-
-.hero{
-    position:relative;
-    overflow:hidden;
-    min-height:350px;
-    border-radius:22px;
-    padding:43px;
-    background:
-        radial-gradient(ellipse at 83% 50%,#ff7b3840,transparent 35%),
-        linear-gradient(110deg,#28201e,#19191f 55%,#29201d);
-    border:1px solid #ff873821;
     display:flex;
     align-items:center;
-    margin-bottom:34px;
+    gap:9px;
 }
 
-.hero:after{
+.eyebrow:before{
     content:"";
-    position:absolute;
-    width:380px;
-    height:380px;
-    border:1px solid #ff9a4c18;
-    border-radius:50%;
-    right:2%;
-    top:-15%;
-    box-shadow:0 0 0 40px #ff9a4c08,0 0 0 80px #ff9a4c05;
-    animation:heroRotate 30s linear infinite;
-}
-
-@keyframes heroRotate{to{transform:rotate(360deg)}}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-    max-width:580px;
-}
-
-.hero-tag{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    background:#ff87381b;
-    border:1px solid #ff87383b;
-    padding:8px 11px;
-    border-radius:30px;
-    font-size:10px;
-    color:#ffae7a;
-    font-weight:700;
-    margin-bottom:22px;
+    width:23px;
+    height:2px;
+    background:var(--orange);
+    border-radius:3px;
 }
 
 .hero h1{
-    font-size:clamp(35px,5vw,55px);
+    font-size:clamp(34px,5vw,57px);
+    letter-spacing:-2.5px;
     line-height:1.08;
-    max-width:550px;
+    margin:20px 0 15px;
 }
 
-.hero h1 span{color:#ff985c}
+.hero h1 span{color:var(--orange)}
 
 .hero p{
-    color:#b0a9a7;
-    font-size:13px;
+    color:#a8a9b3;
+    font-size:14px;
     line-height:1.8;
-    max-width:460px;
-    margin:17px 0 25px;
+    max-width:500px;
 }
 
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-actions{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
+}
 
 .primary-btn,.secondary-btn{
+    border:0;
+    border-radius:11px;
+    padding:13px 19px;
     display:inline-flex;
     align-items:center;
-    justify-content:center;
     gap:9px;
-    border:0;
-    padding:13px 18px;
-    border-radius:11px;
     font-size:12px;
-    font-weight:800;
-    transition:.25s;
+    font-weight:750;
+    transition:.2s;
 }
 
 .primary-btn{
-    background:linear-gradient(135deg,#ff9e61,#ed702d);
-    color:#24140c;
-    box-shadow:0 5px 22px #ff87382b;
+    color:#17120e;
+    background:linear-gradient(135deg,#ffa35e,#ff7930);
+    box-shadow:0 7px 25px #ff87382a;
 }
 
 .primary-btn:hover{
     transform:translateY(-3px);
-    box-shadow:0 9px 30px #ff873850;
+    box-shadow:0 10px 30px #ff873844;
 }
 
 .secondary-btn{
-    color:white;
-    background:#ffffff10;
-    border:1px solid #ffffff17;
+    color:#e7e7ec;
+    background:#ffffff0c;
+    border:1px solid #ffffff16;
 }
 
-.secondary-btn:hover{
-    background:#ffffff1a;
-    transform:translateY(-2px);
-}
+.secondary-btn:hover{background:#ffffff17}
 
-.hero-graphic{
+.primary-btn svg,.secondary-btn svg{width:16px;height:16px}
+
+.hero-art{
     position:absolute;
-    right:10%;
+    right:8%;
     top:50%;
     transform:translateY(-50%);
-    z-index:1;
-    width:230px;
-    height:230px;
-    border-radius:55px;
-    background:linear-gradient(145deg,#ff9e5d,#d94e20);
+    width:300px;
+    height:250px;
     display:grid;
     place-items:center;
-    box-shadow:0 25px 80px #0007,0 0 70px #ff793333;
-    animation:float 5s ease-in-out infinite;
-    rotate:-9deg;
 }
 
-.hero-graphic i{
-    width:105px;
-    height:105px;
-    color:white;
-    stroke-width:1.2;
+.hero-orbit{
+    width:230px;
+    height:230px;
+    border:1px solid #ff87382c;
+    border-radius:50%;
+    position:absolute;
+    animation:orbit 24s linear infinite;
 }
+
+.hero-orbit:before,.hero-orbit:after{
+    content:"";
+    position:absolute;
+    border:1px solid #ff87381e;
+    border-radius:50%;
+}
+
+.hero-orbit:before{inset:23px}
+.hero-orbit:after{inset:48px}
+
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.hero-logo{
+    width:115px;
+    height:115px;
+    display:grid;
+    place-items:center;
+    border-radius:32px;
+    color:#17120e;
+    background:linear-gradient(145deg,#ffab69,#f36b25);
+    box-shadow:0 15px 65px #ff87384d;
+    animation:float 4s ease-in-out infinite;
+}
+
+.hero-logo svg{width:58px;height:58px}
 
 @keyframes float{
-    0%,100%{translate:0 0}
-    50%{translate:0 -13px}
+    0%,100%{transform:translateY(0) rotate(-4deg)}
+    50%{transform:translateY(-12px) rotate(4deg)}
 }
 
-/* CARDS */
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin:42px 0 19px;
+    gap:15px;
+}
+
+.section-head h2{
+    margin:0;
+    font-size:22px;
+    letter-spacing:-.7px;
+}
+
+.section-head p{
+    color:var(--muted);
+    font-size:12px;
+    margin:7px 0 0;
+}
+
+.text-button{
+    border:0;
+    background:transparent;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.text-button svg{width:15px}
 
 .app-grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:17px;
+    gap:18px;
 }
 
 .app-card{
-    background:var(--panel);
+    background:linear-gradient(145deg,#1b1c24,#17181f);
     border:1px solid var(--border);
     border-radius:17px;
     overflow:hidden;
+    transition:.25s;
     cursor:pointer;
-    transition:transform .28s,border-color .28s,box-shadow .28s;
-    position:relative;
+    min-width:0;
 }
 
 .app-card:hover{
-    transform:translateY(-6px);
-    border-color:#ff873855;
-    box-shadow:0 16px 35px #0003;
+    transform:translateY(-5px);
+    border-color:#ff87384d;
+    box-shadow:0 15px 35px #00000028;
 }
 
-.card-art{
-    height:155px;
-    display:grid;
-    place-items:center;
+.app-cover{
+    height:160px;
     position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     overflow:hidden;
 }
 
-.card-art:before{
-    content:"";
+.art-drive{
+    background:
+        radial-gradient(circle at 50% 50%,#ff87382c,transparent 55%),
+        linear-gradient(135deg,#29221f,#1c1c22);
+}
+
+.art-code{
+    background:
+        radial-gradient(circle at 50% 50%,#5388ff27,transparent 55%),
+        linear-gradient(135deg,#1c2330,#1b1c25);
+}
+
+.art-weather{
+    background:
+        radial-gradient(circle at 50% 50%,#55a9ff2b,transparent 55%),
+        linear-gradient(135deg,#1b2935,#1b1d26);
+}
+
+.cover-icon{
+    width:75px;
+    height:75px;
+    display:grid;
+    place-items:center;
+    border-radius:23px;
+    background:#ffffff0d;
+    border:1px solid #ffffff17;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.app-card:hover .cover-icon{transform:scale(1.09) rotate(-5deg)}
+.cover-icon svg{width:37px;height:37px;color:var(--orange)}
+.art-code .cover-icon svg{color:#80a8ff}
+.art-weather .cover-icon svg{color:#75c7ff}
+
+.cover-label{
     position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 50% 70%,#ffffff19,transparent 60%);
+    top:13px;
+    left:13px;
+    background:#101116b8;
+    border:1px solid #ffffff18;
+    padding:6px 9px;
+    border-radius:7px;
+    font-size:10px;
+    color:#d5d5dc;
 }
 
-.card-art i{
-    position:relative;
-    width:65px;
-    height:65px;
-    color:white;
-    stroke-width:1.3;
-    filter:drop-shadow(0 10px 15px #0004);
-    transition:transform .35s;
-}
+.app-card-content{padding:18px}
 
-.app-card:hover .card-art i{
-    transform:scale(1.13) rotate(-5deg);
-}
-
-.art-drive{background:linear-gradient(135deg,#8e452c,#3a2526)}
-.art-code{background:linear-gradient(135deg,#31568b,#1d2842)}
-.art-weather{background:linear-gradient(135deg,#427c9a,#253b59)}
-
-.card-body{padding:17px}
-
-.card-top{
+.app-card-title{
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     gap:10px;
 }
 
-.card-top h3{
-    font-size:14px;
+.app-card h3{
+    font-size:16px;
     margin:0;
-    letter-spacing:-.3px;
+    letter-spacing:-.4px;
 }
 
-.card-category{
-    color:#ffad7d;
-    background:#ff873815;
-    padding:5px 8px;
-    border-radius:6px;
+.status{
     font-size:9px;
-    font-weight:800;
+    color:#8ee0a4;
+    background:#3d9d5518;
+    border:1px solid #3d9d5530;
+    border-radius:20px;
+    padding:5px 8px;
     white-space:nowrap;
 }
 
-.card-body p{
-    color:var(--muted);
-    font-size:11px;
+.app-card p{
+    font-size:12px;
+    color:#a1a2ad;
     line-height:1.7;
-    min-height:55px;
-    margin:12px 0;
+    min-height:58px;
+    margin:12px 0 15px;
 }
 
-.card-bottom{
-    border-top:1px solid var(--border);
+.meta{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    color:#858794;
+    font-size:10px;
     padding-top:13px;
+    border-top:1px solid var(--border);
+}
+
+.meta span{display:flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px}
+
+.card-actions{
     display:flex;
-    justify-content:space-between;
+    gap:8px;
+    margin-top:15px;
+}
+
+.card-actions button{
+    flex:1;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:10px 8px;
+    color:#dddde4;
+    background:#ffffff08;
+    font-size:11px;
+    display:flex;
     align-items:center;
+    justify-content:center;
+    gap:7px;
+    transition:.2s;
 }
 
-.card-size{color:#999ba5;font-size:10px}
-
-.card-open{
-    background:#ffffff0c;
-    border:1px solid var(--border);
-    color:white;
-    padding:8px 11px;
-    border-radius:8px;
-    font-size:10px;
-    font-weight:700;
-}
-
-/* CATEGORY */
-
-.category-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:14px;
-}
-
-.category-card{
-    border:1px solid var(--border);
-    background:var(--panel);
-    border-radius:14px;
-    padding:21px;
-    text-align:left;
-    color:white;
-    transition:.25s;
-}
-
-.category-card:hover{
-    transform:translateY(-4px);
+.card-actions button:hover{
+    background:#ff87381a;
     border-color:#ff873855;
-    background:#202127;
 }
 
-.category-card i{
-    width:25px;
-    height:25px;
-    color:#ff9c62;
-    margin-bottom:15px;
+.card-actions button:first-child{
+    background:#ff8738;
+    color:#19120d;
+    border-color:#ff8738;
+    font-weight:750;
 }
 
-.category-card strong{display:block;font-size:13px}
+.card-actions svg{width:14px;height:14px}
 
-.category-card span{
-    display:block;
-    font-size:10px;
-    color:var(--muted);
-    margin-top:6px;
-}
-
-.feature-strip{
+.trust-strip{
+    margin-top:35px;
+    padding:22px 25px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:#ffffff05;
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:13px;
-    margin-top:35px;
+    gap:20px;
 }
 
-.feature{
-    background:#191a20;
-    border:1px solid var(--border);
-    padding:17px;
-    border-radius:13px;
+.trust-item{
     display:flex;
-    gap:13px;
     align-items:center;
+    gap:13px;
 }
 
-.feature i{color:#ff9a60;width:22px;height:22px}
-.feature strong{font-size:11px;display:block}
-.feature span{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.trust-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:#ff873817;
+    color:var(--orange);
+    flex-shrink:0;
+}
 
-/* FILTERS */
+.trust-icon svg{width:19px}
 
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
+.trust-item strong{font-size:12px;display:block}
+.trust-item small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+
+.page-title{
+    margin:12px 0 7px;
+    font-size:31px;
+    letter-spacing:-1px;
+}
+
+.page-subtitle{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:25px 0;
+}
 
 .filter{
     border:1px solid var(--border);
-    color:#aaaab3;
-    background:#191a20;
     border-radius:9px;
+    background:#ffffff07;
+    color:#a8a9b2;
     padding:9px 14px;
-    font-size:10px;
-    font-weight:700;
+    font-size:11px;
     transition:.2s;
 }
 
 .filter.active,.filter:hover{
-    background:#ff87381a;
+    color:var(--orange);
     border-color:#ff873855;
-    color:#ffad7c;
+    background:#ff873812;
 }
 
-/* DETAIL */
+.empty{
+    padding:65px 20px;
+    text-align:center;
+    border:1px dashed #ffffff22;
+    border-radius:16px;
+    color:var(--muted);
+}
 
-.back-button{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
+.empty svg{width:34px;height:34px;margin-bottom:12px}
+.empty h3{color:white;font-size:16px}
+.empty p{font-size:12px}
+
+.detail-back{
     background:transparent;
     border:0;
-    color:#aaaab3;
-    font-size:11px;
-    margin-bottom:23px;
-    padding:8px 0;
-}
-
-.back-button:hover{color:white}
-
-.detail-hero{
+    color:#a5a6b0;
     display:flex;
     align-items:center;
-    gap:27px;
-    background:linear-gradient(120deg,#25201f,#1a1b21);
+    gap:8px;
+    font-size:12px;
+    margin:5px 0 25px;
+}
+
+.detail-back svg{width:16px}
+
+.detail-hero{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:30px;
+    padding:30px;
     border:1px solid var(--border);
     border-radius:20px;
-    padding:30px;
-    margin-bottom:25px;
+    background:linear-gradient(130deg,#20212a,#17181f);
 }
 
 .detail-icon{
-    width:125px;
-    height:125px;
-    flex-shrink:0;
-    border-radius:25px;
+    min-height:200px;
+    border-radius:16px;
     display:grid;
     place-items:center;
-    box-shadow:0 12px 30px #0004;
 }
 
-.detail-icon i{
-    width:58px;
-    height:58px;
-    color:white;
-    stroke-width:1.3;
-}
+.detail-icon svg{width:75px;height:75px;color:var(--orange)}
+.detail-icon.art-code svg{color:#80a8ff}
+.detail-icon.art-weather svg{color:#75c7ff}
 
-.detail-info{flex:1;min-width:0}
-.detail-info h1{font-size:29px}
+.detail-info h1{
+    margin:8px 0 10px;
+    font-size:30px;
+    letter-spacing:-1px;
+}
 
 .detail-info p{
-    color:var(--muted);
-    font-size:12px;
+    color:#a6a7b0;
+    font-size:13px;
     line-height:1.8;
     max-width:700px;
 }
 
-.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-
-.detail-layout{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 270px;
-    gap:20px;
+.detail-meta{
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
+    color:#a1a2ad;
+    font-size:11px;
+    margin:20px 0;
 }
 
-.detail-panel{
-    background:var(--panel);
+.detail-meta span{display:flex;gap:6px;align-items:center}
+.detail-meta svg{width:15px}
+
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.description-panel{
+    margin-top:20px;
+    padding:25px;
     border:1px solid var(--border);
-    border-radius:15px;
-    padding:23px;
-    margin-bottom:15px;
+    background:#ffffff05;
+    border-radius:16px;
 }
 
-.detail-panel h2{font-size:15px;margin:0 0 15px}
-
-.detail-panel p{
-    color:#a5a6b0;
+.description-panel h3{font-size:15px;margin:0 0 12px}
+.description-panel p{
+    color:#a6a7b0;
     font-size:12px;
     line-height:1.9;
     margin:0;
 }
 
-.info-row{
+.safety-note{
+    margin-top:16px;
     display:flex;
-    justify-content:space-between;
     gap:12px;
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
+    align-items:flex-start;
+    padding:15px;
+    background:#3d9d5510;
+    border:1px solid #3d9d552b;
+    border-radius:12px;
+    color:#a9dfb4;
     font-size:11px;
+    line-height:1.7;
 }
 
-.info-row:last-child{border:0}
-.info-row span{color:var(--muted)}
-.info-row strong{text-align:right}
+.safety-note svg{width:18px;flex-shrink:0}
 
-/* LIBRARY */
+.screenshot-section{margin-top:25px}
 
-.empty{
-    padding:65px 20px;
-    text-align:center;
-    background:var(--panel);
-    border:1px dashed #ffffff20;
-    border-radius:17px;
+.screenshot-section h3{font-size:16px;margin-bottom:14px}
+
+.screenshot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
 }
 
-.empty i{
-    width:42px;
-    height:42px;
-    color:#747680;
-    margin-bottom:15px;
+.screenshot{
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:13px;
+    border:1px solid var(--border);
+    background:#1b1c24;
+    overflow:hidden;
+    padding:0;
+    cursor:pointer;
+    position:relative;
 }
 
-.empty h3{font-size:15px;margin:0 0 8px}
-.empty p{color:var(--muted);font-size:11px;margin:0 0 18px}
+.screenshot img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.3s;
+}
 
-/* DOWNLOADS */
+.screenshot:hover img{transform:scale(1.04)}
 
-.download-list{display:flex;flex-direction:column;gap:11px}
+.screenshot:after{
+    content:"Zobrazit screenshot";
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    padding:7px 10px;
+    border-radius:7px;
+    background:#101116d9;
+    color:white;
+    font-size:10px;
+}
 
-.download-item{
+.library-list,.download-list{display:grid;gap:12px;margin-top:25px}
+
+.list-item{
     display:flex;
     align-items:center;
     gap:15px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:13px;
     padding:15px;
-    transition:.2s;
-}
-
-.download-item:hover{border-color:#ff873844}
-
-.download-mini{
-    width:46px;
-    height:46px;
-    border-radius:12px;
-    display:grid;
-    place-items:center;
-    flex-shrink:0;
-}
-
-.download-mini i{width:23px;height:23px;color:white}
-.download-info{flex:1;min-width:0}
-.download-info strong{font-size:12px}
-.download-info p{font-size:10px;color:var(--muted);margin:6px 0 0}
-
-.download-item button{
-    border:0;
-    background:#ff8738;
-    color:#24140c;
-    border-radius:9px;
-    padding:10px 13px;
-    font-size:10px;
-    font-weight:800;
-}
-
-/* NEWS */
-
-.news-list{display:flex;flex-direction:column;gap:12px}
-
-.news{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    background:var(--panel);
     border:1px solid var(--border);
-    border-radius:14px;
-    padding:19px;
+    background:#ffffff05;
+    border-radius:13px;
 }
 
-.news-icon{
-    width:47px;
-    height:47px;
+.list-icon{
+    width:48px;
+    height:48px;
     border-radius:13px;
-    background:#ff87381c;
     display:grid;
     place-items:center;
+    background:#ff873817;
+    color:var(--orange);
     flex-shrink:0;
-    color:#ff9b60;
 }
 
-.news-icon i{width:23px;height:23px}
-.news-content{flex:1}
-.news-content h3{font-size:13px;margin:0 0 6px}
-.news-content p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
-.news-date{font-size:10px;color:#ffab7b;white-space:nowrap}
+.list-icon svg{width:23px}
 
-/* FOOTER */
+.list-info{flex:1;min-width:0}
+.list-info strong{font-size:13px;display:block}
+.list-info small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
 
-.footer{
+.list-item button{
+    background:#ffffff0b;
+    border:1px solid var(--border);
+    color:#ddd;
+    border-radius:8px;
+    padding:9px 12px;
+    font-size:10px;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.about-card{
+    padding:24px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:#ffffff05;
+}
+
+.about-card svg{color:var(--orange);width:23px}
+.about-card h3{font-size:15px}
+.about-card p{color:var(--muted);font-size:12px;line-height:1.8}
+
+footer{
     border-top:1px solid var(--border);
-    margin-top:55px;
-    padding-top:23px;
+    padding:25px 35px;
+    color:#777985;
+    font-size:10px;
+}
+
+.footer-inner{
+    max-width:1450px;
+    margin:auto;
     display:flex;
     justify-content:space-between;
     gap:15px;
     flex-wrap:wrap;
-    color:#686a75;
-    font-size:10px;
 }
 
-.footer strong{color:#aaaab3}
+.footer-inner strong{color:#d8d8df}
 
-/* TOAST */
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#08090deF;
+    backdrop-filter:blur(15px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.modal.show{display:flex;animation:pageIn .2s ease}
+
+.modal-content{
+    max-width:1050px;
+    width:100%;
+    position:relative;
+}
+
+.modal-content img{
+    width:100%;
+    max-height:78vh;
+    object-fit:contain;
+    border-radius:12px;
+    display:block;
+}
+
+.modal-close{
+    position:absolute;
+    right:0;
+    top:-48px;
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    border:1px solid #ffffff22;
+    background:#ffffff12;
+    color:white;
+}
+
+.modal-close svg{width:18px}
 
 .toast{
     position:fixed;
+    z-index:150;
     bottom:25px;
-    right:25px;
-    z-index:100;
-    background:#25262d;
-    border:1px solid #ffffff18;
-    border-radius:12px;
-    padding:14px 18px;
-    display:flex;
-    align-items:center;
-    gap:11px;
-    font-size:11px;
-    box-shadow:0 10px 40px #0007;
+    left:50%;
+    transform:translate(-50%,20px);
     opacity:0;
-    transform:translateY(20px);
     pointer-events:none;
+    background:#252630;
+    border:1px solid #ffffff1b;
+    padding:13px 18px;
+    border-radius:12px;
+    color:white;
+    font-size:12px;
+    box-shadow:0 10px 40px #0008;
     transition:.3s;
+    white-space:nowrap;
 }
 
-.toast.show{opacity:1;transform:translateY(0)}
-.toast i{color:#69d99e;width:18px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* RESPONSIVE */
+.secret-screen{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:#101116f5;
+    backdrop-filter:blur(20px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
 
-@media(max-width:1050px){
+.secret-screen.show{display:flex;animation:pageIn .4s ease}
+
+.secret-box{
+    text-align:center;
+    max-width:450px;
+    padding:35px;
+    border-radius:22px;
+    background:#1c1d25;
+    border:1px solid #ff87384d;
+    box-shadow:0 0 90px #ff87381a;
+}
+
+.secret-box .secret-symbol{
+    width:75px;
+    height:75px;
+    margin:0 auto 20px;
+    border-radius:23px;
+    background:linear-gradient(145deg,#ffa35e,#f36b25);
+    color:#17120e;
+    display:grid;
+    place-items:center;
+}
+
+.secret-symbol svg{width:38px;height:38px}
+.secret-box h2{font-size:23px}
+.secret-box p{color:#a7a8b2;font-size:13px;line-height:1.8}
+.secret-box button{margin-top:12px}
+
+.mobile-menu{display:none}
+
+@media(max-width:950px){
+    .topbar-inner{gap:15px;padding:0 20px}
+    .nav{gap:0}
+    .nav button{padding:10px 9px;font-size:11px}
+    .hero-art{right:1%;opacity:.6}
     .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hero-graphic{right:5%;width:180px;height:180px}
-    .hero-graphic i{width:80px;height:80px}
 }
 
-@media(max-width:760px){
-    .sidebar{
-        transform:translateX(-100%);
-        box-shadow:15px 0 40px #0008;
+@media(max-width:680px){
+    .topbar{height:auto;min-height:68px}
+    .topbar-inner{
+        min-height:68px;
+        padding:10px 15px;
+        flex-wrap:wrap;
+        gap:10px;
     }
-
-    .sidebar.open{transform:translateX(0)}
-    .main{margin-left:0;width:100%}
-
-    .topbar{
-        height:65px;
-        padding:0 17px;
-        gap:12px;
-    }
-
-    .mobile-menu{display:block}
-
-    .search{
+    .brand{margin-right:auto}
+    .brand-name{font-size:15px}
+    .search{order:3;width:100%;max-width:none}
+    .nav{
+        order:4;
         width:100%;
-        max-width:380px;
-        min-width:0;
+        overflow-x:auto;
+        padding-bottom:3px;
     }
-
-    .top-status{display:none}
-    .content{padding:24px 17px 50px}
-
-    .hero{padding:29px;min-height:360px}
-    .hero-graphic{opacity:.17;right:-20px;width:180px;height:180px}
+    .nav button{white-space:nowrap}
+    .profile{width:36px;height:36px}
+    main{padding:20px 15px 45px}
+    .hero{
+        padding:35px 25px;
+        min-height:380px;
+        align-items:flex-start;
+    }
     .hero-content{max-width:100%}
     .hero h1{font-size:39px}
-
-    .detail-layout{grid-template-columns:1fr}
-    .detail-hero{align-items:flex-start;padding:20px;gap:17px}
-    .detail-icon{width:82px;height:82px;border-radius:19px}
-    .detail-icon i{width:39px;height:39px}
-    .detail-info h1{font-size:22px}
-    .category-grid{grid-template-columns:repeat(2,1fr)}
-    .feature-strip{grid-template-columns:1fr}
+    .hero-art{
+        width:140px;
+        height:140px;
+        right:10px;
+        top:auto;
+        bottom:5px;
+        transform:none;
+        opacity:.35;
+    }
+    .hero-orbit{width:135px;height:135px}
+    .hero-logo{width:65px;height:65px;border-radius:20px}
+    .hero-logo svg{width:34px}
+    .app-grid{grid-template-columns:1fr}
+    .app-cover{height:145px}
+    .trust-strip{grid-template-columns:1fr;padding:18px}
+    .section-head h2{font-size:19px}
+    .detail-hero{grid-template-columns:1fr;padding:18px;gap:17px}
+    .detail-icon{min-height:130px}
+    .detail-info h1{font-size:25px}
+    .screenshot-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    footer{padding:22px 15px}
+    .footer-inner{flex-direction:column}
 }
 
-@media(max-width:480px){
-    .app-grid{grid-template-columns:1fr}
-    .card-art{height:140px}
-    .hero{padding:25px 21px}
-    .hero h1{font-size:35px}
-    .detail-hero{flex-direction:column}
-    .category-grid{grid-template-columns:1fr}
-    h1{font-size:28px}
-    .news{align-items:flex-start;flex-wrap:wrap}
-    .news-date{margin-left:63px}
-    .download-item{gap:10px}
-    .download-item button{padding:9px}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
-
-<aside class="sidebar" id="sidebar">
-
-    <div class="brand">
-        <div class="brand-icon"><i data-lucide="store"></i></div>
-        <div>
-            <div class="brand-name">SirTros AppStore</div>
-            <div class="brand-sub">Software platform</div>
-        </div>
-    </div>
-
-    <div class="nav-label">OBCHOD</div>
-
-    <nav class="nav">
-        <button class="active" data-page="home" onclick="go('home')"><i data-lucide="house"></i> Domů</button>
-        <button data-page="discover" onclick="go('discover')"><i data-lucide="compass"></i> Objevovat</button>
-        <button data-page="library" onclick="go('library')"><i data-lucide="library"></i> Knihovna</button>
-        <button data-page="downloads" onclick="go('downloads')"><i data-lucide="download"></i> Stahování</button>
-    </nav>
-
-    <div class="nav-label" style="margin-top:32px">INFORMACE</div>
-
-    <nav class="nav">
-        <button data-page="news" onclick="go('news')"><i data-lucide="newspaper"></i> Novinky</button>
-        <button onclick="go('about')"><i data-lucide="info"></i> O AppStore</button>
-    </nav>
-
-    <div class="sidebar-bottom">
-        <div class="sidebar-card">
-            <strong>Vytvořeno SirTros</strong>
-            <p>Programy, hry a nástroje vytvořené pod značkou SirTros.</p>
-            <button onclick="go('discover')">Prozkoumat obchod</button>
-        </div>
-
-        <div class="sidebar-footer">
-            Designed & Built by SirTros<br>
-            SirTros Software
-        </div>
-    </div>
-</aside>
-
-<main class="main">
+<div class="background-glow"></div>
 
 <header class="topbar">
-
-    <button class="mobile-menu" onclick="toggleMenu()">
-        <i data-lucide="menu"></i>
-    </button>
-
-    <div class="search">
-        <i data-lucide="search"></i>
-        <input id="searchInput" type="search" placeholder="Hledat aplikace a hry..." oninput="globalSearch()">
-    </div>
-
-    <div class="top-right">
-        <div class="top-status">
-            <span class="status-dot"></span>
-            Obchod dostupný
+    <div class="topbar-inner">
+        <div class="brand" onclick="logoClick()">
+            <div class="brand-icon"><i data-lucide="store"></i></div>
+            <div class="brand-name">SirTros <span>AppStore</span></div>
         </div>
-        <div class="profile">S</div>
-    </div>
 
+        <nav class="nav">
+            <button class="active" data-page="home" onclick="go('home')">Domů</button>
+            <button data-page="discover" onclick="go('discover')">Objevovat</button>
+            <button data-page="library" onclick="go('library')">Knihovna</button>
+            <button data-page="downloads" onclick="go('downloads')">Stahování</button>
+            <button data-page="news" onclick="go('news')">Novinky</button>
+            <button data-page="about" onclick="go('about')">O AppStore</button>
+        </nav>
+
+        <div class="search">
+            <i data-lucide="search"></i>
+            <input id="searchInput" type="search"
+                   placeholder="Hledat aplikace a hry..."
+                   oninput="globalSearch()">
+        </div>
+
+        <div class="profile" title="SirTros AppStore">
+            <i data-lucide="user-round"></i>
+        </div>
+    </div>
 </header>
 
-<div class="content">
+<main>
 
 <section class="page active" id="page-home">
-
     <div class="hero">
         <div class="hero-content">
-            <div class="hero-tag">
-                <i data-lucide="sparkles" style="width:13px;height:13px"></i>
-                OFICIÁLNÍ OBCHOD SIRTROS
-            </div>
-
-            <h1>Objev svůj další <span>oblíbený</span> program.</h1>
-
-            <p>Vítej v SirTros AppStore. Prozkoumej hry, aplikace a nástroje vytvořené značkou SirTros pro Windows.</p>
-
+            <div class="eyebrow">Oficiální obchod SirTros</div>
+            <h1>Všechno od <span>SirTros.</span><br>Na jednom místě.</h1>
+            <p>
+                Objevuj Windows aplikace, hry a nástroje vytvořené
+                projektem SirTros. Jednoduše, přehledně a na jednom místě.
+            </p>
             <div class="hero-actions">
-                <button class="primary-btn" onclick="go('discover')"><i data-lucide="compass"></i> Prozkoumat obchod</button>
-                <button class="secondary-btn" onclick="go('library')"><i data-lucide="library"></i> Moje knihovna</button>
+                <button class="primary-btn" onclick="go('discover')">
+                    <i data-lucide="compass"></i> Prozkoumat aplikace
+                </button>
+                <button class="secondary-btn" onclick="go('about')">
+                    <i data-lucide="info"></i> O obchodě
+                </button>
             </div>
         </div>
 
-        <div class="hero-graphic"><i data-lucide="app-window"></i></div>
+        <div class="hero-art">
+            <div class="hero-orbit"></div>
+            <div class="hero-logo"><i data-lucide="store"></i></div>
+        </div>
     </div>
 
-    <div class="section-heading">
+    <div class="section-head">
         <div>
             <h2>Vybrané aplikace</h2>
-            <p>To nejlepší ze světa SirTros.</p>
+            <p>Programy a hry z dílny SirTros.</p>
         </div>
-        <button class="text-button" onclick="go('discover')">Zobrazit vše →</button>
+        <button class="text-button" onclick="go('discover')">
+            Zobrazit vše <i data-lucide="arrow-right"></i>
+        </button>
     </div>
 
-    <div class="app-grid" id="featuredGrid"></div>
+    <div class="app-grid" id="homeApps"></div>
 
-    <div class="section-heading">
-        <div>
-            <h2>Kategorie</h2>
-            <p>Najdi přesně to, co hledáš.</p>
+    <div class="trust-strip">
+        <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="monitor"></i></div>
+            <div><strong>Pro Windows</strong><small>Programy a hry pro počítače.</small></div>
         </div>
-    </div>
-
-    <div class="category-grid">
-        <button class="category-card" onclick="filterCategory('Hry')">
-            <i data-lucide="gamepad-2"></i><strong>Hry</strong><span>Hry pro Windows</span>
-        </button>
-        <button class="category-card" onclick="filterCategory('Vývoj')">
-            <i data-lucide="code-2"></i><strong>Vývoj</strong><span>Programování a vývoj</span>
-        </button>
-        <button class="category-card" onclick="filterCategory('Nástroje')">
-            <i data-lucide="wrench"></i><strong>Nástroje</strong><span>Užitečné aplikace</span>
-        </button>
-    </div>
-
-    <div class="feature-strip">
-        <div class="feature"><i data-lucide="shield-check"></i><div><strong>SirTros aplikace</strong><span>Programy od jednoho vývojáře.</span></div></div>
-        <div class="feature"><i data-lucide="monitor"></i><div><strong>Pro Windows</strong><span>Software pro počítače.</span></div></div>
-        <div class="feature"><i data-lucide="download"></i><div><strong>Přímé stahování</strong><span>Odkazy na oficiální soubory.</span></div></div>
+        <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="code"></i></div>
+            <div><strong>Vytvořeno SirTros</strong><small>Vlastní projekty a aplikace.</small></div>
+        </div>
+        <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="download"></i></div>
+            <div><strong>Přímé stahování</strong><small>Odkazy na skutečné soubory.</small></div>
+        </div>
     </div>
 </section>
 
 <section class="page" id="page-discover">
-    <div class="eyebrow">Katalog aplikací</div>
-    <h1>Objevovat</h1>
-    <p class="page-description">Prozkoumej všechny dostupné programy a hry od SirTros.</p>
+    <h1 class="page-title">Objevovat</h1>
+    <p class="page-subtitle">Prozkoumej všechny dostupné projekty SirTros.</p>
 
     <div class="filters">
         <button class="filter active" onclick="setFilter('Vše',this)">Vše</button>
@@ -1102,107 +1107,115 @@ h1{
         <button class="filter" onclick="setFilter('Nástroje',this)">Nástroje</button>
     </div>
 
-    <div class="app-grid" id="discoverGrid"></div>
+    <div class="app-grid" id="discoverApps"></div>
+</section>
+
+<section class="page" id="page-detail">
+    <button class="detail-back" onclick="go('discover')">
+        <i data-lucide="arrow-left"></i> Zpět do obchodu
+    </button>
+    <div id="detailContent"></div>
 </section>
 
 <section class="page" id="page-library">
-    <div class="eyebrow">Tvoje aplikace</div>
-    <h1>Knihovna</h1>
-    <p class="page-description">Ukládej si aplikace, ke kterým se chceš rychle vrátit.</p>
-
-    <div class="section-heading">
-        <div><h2>Moje aplikace</h2><p id="libraryCount">0 uložených aplikací</p></div>
-    </div>
-
-    <div id="libraryContent"></div>
+    <h1 class="page-title">Moje knihovna</h1>
+    <p class="page-subtitle">Aplikace, které sis přidal do své knihovny.</p>
+    <div class="library-list" id="libraryList"></div>
 </section>
 
 <section class="page" id="page-downloads">
-    <div class="eyebrow">Instalace</div>
-    <h1>Stahování</h1>
-    <p class="page-description">Vyber aplikaci a otevři její oficiální stránku nebo instalační soubor.</p>
-
-    <div class="section-heading">
-        <div><h2>Dostupné soubory</h2><p>Stahování pro Windows.</p></div>
-    </div>
-
+    <h1 class="page-title">Stahování</h1>
+    <p class="page-subtitle">Přehled aplikací a jejich skutečných odkazů ke stažení.</p>
     <div class="download-list" id="downloadList"></div>
-
-    <div class="detail-panel" style="margin-top:25px">
-        <h2><i data-lucide="info" style="width:16px;vertical-align:middle;margin-right:7px"></i>Informace o stahování</h2>
-        <p>SirTros AppStore otevírá oficiální odkazy jednotlivých aplikací. U souborů EXE se otevře instalační soubor. U SirTros Drive se otevře stránka hry, kde je dostupný ZIP archiv.</p>
-    </div>
 </section>
 
 <section class="page" id="page-news">
-    <div class="eyebrow">Co je nového</div>
-    <h1>Novinky</h1>
-    <p class="page-description">Nové aplikace a informace ze světa SirTros.</p>
+    <h1 class="page-title">Novinky</h1>
+    <p class="page-subtitle">Novinky ze světa SirTros projektů.</p>
 
-    <div class="section-heading">
-        <div><h2>Aktuality</h2><p>Informace o dostupných aplikacích.</p></div>
-    </div>
-
-    <div class="news-list">
-        <article class="news">
-            <div class="news-icon"><i data-lucide="cloud-sun"></i></div>
-            <div class="news-content"><h3>SirTros Weather</h3><p>Nová aplikace pro Windows zobrazující skutečné počasí je dostupná ke stažení.</p></div>
-            <span class="news-date">Dostupné</span>
-        </article>
-
-        <article class="news">
-            <div class="news-icon" style="background:#659bff1b;color:#79aaff"><i data-lucide="code-2"></i></div>
-            <div class="news-content"><h3>SirTros Code Editor</h3><p>Vývojové prostředí SirTros pro programování a práci s projekty ve Windows.</p></div>
-            <span class="news-date">Dostupné</span>
-        </article>
-
-        <article class="news">
-            <div class="news-icon"><i data-lucide="car-front"></i></div>
-            <div class="news-content"><h3>SirTros Drive</h3><p>Automobilová hra s otevřeným světem, řízením vozidel a AI provozem.</p></div>
-            <span class="news-date">Dostupné</span>
-        </article>
+    <div class="about-grid">
+        <div class="about-card">
+            <i data-lucide="car-front"></i>
+            <h3>SirTros Drive</h3>
+            <p>Automobilová hra pro Windows. Prohlédni si její vlastní web a informace o stažení.</p>
+            <button class="text-button" onclick="openDetail('drive')">Zobrazit projekt <i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="about-card">
+            <i data-lucide="code-2"></i>
+            <h3>SirTros Code Editor</h3>
+            <p>Vývojové prostředí pro práci s kódem a programátorskými projekty.</p>
+            <button class="text-button" onclick="openDetail('code-editor')">Zobrazit projekt <i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="about-card">
+            <i data-lucide="cloud-sun"></i>
+            <h3>SirTros Weather</h3>
+            <p>Aplikace pro Windows zobrazující skutečné počasí.</p>
+            <button class="text-button" onclick="openDetail('weather')">Zobrazit projekt <i data-lucide="arrow-right"></i></button>
+        </div>
     </div>
 </section>
 
 <section class="page" id="page-about">
-    <div class="eyebrow">O projektu</div>
-    <h1>SirTros AppStore</h1>
-    <p class="page-description">Jedno místo pro software vytvořený pod značkou SirTros.</p>
+    <h1 class="page-title">O SirTros AppStore</h1>
+    <p class="page-subtitle">
+        Jedno místo pro Windows programy a hry vytvořené pod značkou SirTros.
+    </p>
 
-    <div class="detail-panel" style="margin-top:28px">
-        <h2>O obchodě</h2>
-        <p>SirTros AppStore je katalog programů a her pro Windows. Najdeš zde aplikace vytvořené SirTros, jejich informace, velikosti a odkazy ke stažení.<br><br>Obchod je vytvořen jako samostatná webová stránka. Nepoužívá žádné databázové ani externí datové API.</p>
-    </div>
-
-    <div class="detail-panel">
-        <h2>Vývojář</h2>
-        <p><strong style="color:white">SirTros</strong><br>Nezávislý vývojář softwaru a her.<br><br>Designed & Built by SirTros.</p>
-    </div>
-
-    <div class="detail-panel">
-        <h2>Platforma</h2>
-        <p>Windows PC</p>
+    <div class="about-grid">
+        <div class="about-card">
+            <i data-lucide="store"></i>
+            <h3>Vlastní obchod</h3>
+            <p>SirTros AppStore je katalog vlastních programů, her a dalších projektů SirTros.</p>
+        </div>
+        <div class="about-card">
+            <i data-lucide="monitor"></i>
+            <h3>Windows aplikace</h3>
+            <p>Všechny aktuálně uvedené programy jsou určeny pro počítače s Windows.</p>
+        </div>
+        <div class="about-card">
+            <i data-lucide="shield-check"></i>
+            <h3>Informace o bezpečnosti</h3>
+            <p>U každého projektu je uvedeno prohlášení autora. Toto prohlášení samo o sobě nenahrazuje nezávislou antivirovou kontrolu staženého souboru.</p>
+        </div>
+        <div class="about-card">
+            <i data-lucide="signature"></i>
+            <h3>Digitální podpis</h3>
+            <p>Designed &amp; Built by SirTros.</p>
+        </div>
     </div>
 </section>
 
-<section class="page" id="page-detail">
-    <button class="back-button" onclick="go('discover')"><i data-lucide="arrow-left"></i>Zpět do obchodu</button>
-    <div id="detailContent"></div>
-</section>
+</main>
 
-<footer class="footer">
-    <div>© SirTros AppStore · <strong>SirTros</strong></div>
-    <div>Designed & Built by SirTros</div>
+<footer>
+    <div class="footer-inner">
+        <div><strong>SirTros AppStore</strong> · Vlastní projekty SirTros</div>
+        <div>Designed &amp; Built by <strong>SirTros</strong></div>
+        <div>Windows · Aplikace · Hry</div>
+    </div>
 </footer>
 
-</div>
-</main>
+<div class="modal" id="imageModal" onclick="closeImage(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeImage()"><i data-lucide="x"></i></button>
+        <img id="modalImage" src="" alt="Screenshot aplikace">
+    </div>
 </div>
 
-<div class="toast" id="toast">
-    <i data-lucide="check-circle"></i>
-    <span id="toastText">Hotovo</span>
+<div class="secret-screen" id="secretScreen">
+    <div class="secret-box">
+        <div class="secret-symbol"><i data-lucide="rocket"></i></div>
+        <div class="eyebrow" style="justify-content:center">Tajný projekt objeven</div>
+        <h2>Našel jsi easter egg!</h2>
+        <p>
+            Gratulujeme. Objevil jsi skrytou část SirTros AppStore.
+            Díky, že podporuješ vlastní projekty!
+        </p>
+        <button class="primary-btn" onclick="closeSecret()">Pokračovat</button>
+    </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const apps = [
@@ -1210,343 +1223,380 @@ const apps = [
         id:"drive",
         name:"SirTros Drive",
         category:"Hry",
-        description:"Automobilová hra pro Windows s otevřeným světem, AI provozem, fyzikou nárazů, řízením vozidel a dalšími herními prvky.",
+        description:"Automobilová hra pro Windows s otevřeným světem, AI provozem a fyzikou nárazů.",
         icon:"car-front",
         size:"348 MB",
         installedSize:"1 GB",
         download:"https://sirtros.github.io/Drive",
         type:"ZIP archiv",
         color:"art-drive",
-        status:"Dostupné",
-        longDescription:"SirTros Drive je automobilová hra pro Windows. Nabízí řízení vozidel, otevřený svět, AI provoz, fyziku nárazů a další herní prvky. Hra se stahuje jako ZIP archiv. Po rozbalení zabírá přibližně 1 GB místa."
+        screenshot:"https://sirtros.github.io/Drive/01.png",
+        screenshotExternal:true,
+        website:"https://sirtros.github.io/Drive",
+        longDescription:"SirTros Drive je automobilová hra pro Windows. Nabízí řízení vozidel, otevřený svět, AI provoz, fyziku nárazů a další herní prvky. Hra se stahuje jako ZIP archiv. Stažený archiv má přibližně 348 MB a po rozbalení zabírá přibližně 1 GB místa.",
+        safety:"Prohlášení autora: SirTros uvádí, že hra není virus a je vytvořena jako běžný herní projekt. Toto tvrzení není nezávislým antivirovým testem."
     },
     {
         id:"code-editor",
         name:"SirTros Code Editor",
         category:"Vývoj",
-        description:"Moderní vývojové prostředí pro Windows s editorem kódu, prací s projekty a programátorskými nástroji.",
+        description:"Moderní vývojové prostředí pro Windows s editorem kódu a programátorskými nástroji.",
         icon:"code-2",
         size:"66 MB",
         download:"https://github.com/SirTros/AppStore/releases/download/Program/SirTros.Code.Editor.exe",
-        type:"EXE instalátor",
+        type:"EXE aplikace",
         color:"art-code",
-        status:"Dostupné",
-        longDescription:"SirTros Code Editor je vývojové prostředí pro Windows. Je určené pro práci s kódem a programátorskými projekty. Nabízí moderní rozhraní a nástroje pro vývoj."
+        screenshot:"02.png",
+        website:"",
+        longDescription:"SirTros Code Editor je vývojové prostředí pro Windows. Je určené pro práci s kódem a programátorskými projekty. Nabízí moderní rozhraní a nástroje pro vývoj.",
+        safety:"Prohlášení autora: SirTros uvádí, že aplikace není virus a je vytvořena jako běžný programátorský projekt. Toto tvrzení není nezávislým antivirovým testem."
     },
     {
         id:"weather",
         name:"SirTros Weather",
         category:"Nástroje",
-        description:"Aplikace pro Windows zobrazující skutečné počasí a aktuální informace o počasí.",
+        description:"Aplikace pro Windows zobrazující skutečné počasí a aktuální informace.",
         icon:"cloud-sun",
         size:"108 MB",
         download:"https://github.com/SirTros/Weather/releases/download/1.0.0/SirTrosWeatherSetup1.0.0.exe",
         type:"EXE instalátor",
         color:"art-weather",
-        status:"Dostupné",
-        longDescription:"SirTros Weather je aplikace pro Windows, která zobrazuje skutečné počasí. Nabízí přístup k informacím o aktuálních povětrnostních podmínkách."
+        screenshot:"03.png",
+        website:"",
+        longDescription:"SirTros Weather je aplikace pro Windows, která zobrazuje skutečné počasí a aktuální informace o povětrnostních podmínkách.",
+        safety:"Prohlášení autora: SirTros uvádí, že aplikace není virus a je vytvořena jako běžný nástroj pro zobrazování počasí. Toto tvrzení není nezávislým antivirovým testem."
     }
 ];
 
-let currentPage="home";
 let currentFilter="Vše";
-let currentSearch="";
+let logoClicks=0;
+let konamiIndex=0;
+let toastTimer;
 
-function go(page){
-    currentPage=page;
+const konami=[
+    "ArrowUp","ArrowUp",
+    "ArrowDown","ArrowDown",
+    "ArrowLeft","ArrowRight",
+    "ArrowLeft","ArrowRight",
+    "b","a"
+];
 
-    document.querySelectorAll(".page").forEach(el=>{
-        el.classList.remove("active");
-    });
-
-    const target=document.getElementById("page-"+page);
-
-    if(target){
-        target.classList.remove("active");
-        void target.offsetWidth;
-        target.classList.add("active");
-    }
-
-    document.querySelectorAll(".nav button").forEach(button=>{
-        button.classList.toggle("active",button.dataset.page===page);
-    });
-
-    document.getElementById("sidebar").classList.remove("open");
-
-    window.scrollTo({top:0,behavior:"smooth"});
-
-    if(page==="home")renderFeatured();
-    if(page==="discover")renderDiscover();
-    if(page==="library")renderLibrary();
-    if(page==="downloads")renderDownloads();
-
-    refreshIcons();
-}
-
-function toggleMenu(){
-    document.getElementById("sidebar").classList.toggle("open");
+function icon(name){
+    return `<i data-lucide="${name}"></i>`;
 }
 
 function refreshIcons(){
-    if(window.lucide)lucide.createIcons();
+    if(window.lucide) lucide.createIcons();
 }
 
-function createCard(app){
+function showToast(message){
+    const toast=document.getElementById("toast");
+    toast.textContent=message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+function go(page){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    const target=document.getElementById("page-"+page);
+    if(target) target.classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(b=>{
+        b.classList.toggle("active",b.dataset.page===page);
+    });
+
+    if(page==="library") renderLibrary();
+    if(page==="downloads") renderDownloads();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+    refreshIcons();
+}
+
+function getApp(id){
+    return apps.find(a=>a.id===id);
+}
+
+function appCard(app){
     return `
-    <article class="app-card" onclick="openDetail('${app.id}')">
-        <div class="card-art ${app.color}">
-            <i data-lucide="${app.icon}"></i>
+    <article class="app-card">
+        <div class="app-cover ${app.color}" onclick="openDetail('${app.id}')">
+            <div class="cover-label">${app.category}</div>
+            <div class="cover-icon">${icon(app.icon)}</div>
         </div>
-        <div class="card-body">
-            <div class="card-top">
+        <div class="app-card-content">
+            <div class="app-card-title">
                 <h3>${app.name}</h3>
-                <span class="card-category">${app.category}</span>
+                <span class="status">Dostupné</span>
             </div>
             <p>${app.description}</p>
-            <div class="card-bottom">
-                <span class="card-size">${app.size}</span>
-                <button class="card-open">Zobrazit <span>→</span></button>
+            <div class="meta">
+                <span>${icon("monitor")} Windows</span>
+                <span>${icon("hard-drive")} ${app.size}</span>
+                <span>${icon("package")} ${app.type}</span>
+            </div>
+            <div class="card-actions">
+                <button onclick="startDownload('${app.id}')">${icon("download")} Stáhnout</button>
+                <button onclick="openDetail('${app.id}')">${icon("info")} Detail</button>
             </div>
         </div>
     </article>`;
 }
 
-function renderFeatured(){
-    document.getElementById("featuredGrid").innerHTML=apps.map(createCard).join("");
+function renderHome(){
+    document.getElementById("homeApps").innerHTML=apps.map(appCard).join("");
     refreshIcons();
 }
 
 function renderDiscover(){
-    const filtered=apps.filter(app=>{
-        const matchesCategory=currentFilter==="Vše"||app.category===currentFilter;
-        const search=currentSearch.toLowerCase();
-        const matchesSearch=
-            app.name.toLowerCase().includes(search)||
-            app.description.toLowerCase().includes(search)||
-            app.category.toLowerCase().includes(search);
+    const search=(document.getElementById("searchInput").value||"").toLowerCase();
 
-        return matchesCategory&&matchesSearch;
+    const filtered=apps.filter(app=>{
+        const categoryMatch=currentFilter==="Vše"||app.category===currentFilter;
+        const searchMatch=(app.name+" "+app.description+" "+app.category).toLowerCase().includes(search);
+        return categoryMatch&&searchMatch;
     });
 
-    document.getElementById("discoverGrid").innerHTML=
-        filtered.length
-        ?filtered.map(createCard).join("")
-        :`<div class="empty" style="grid-column:1/-1">
-            <i data-lucide="search-x"></i>
-            <h3>Nic jsme nenašli</h3>
-            <p>Zkus změnit hledaný výraz nebo kategorii.</p>
-        </div>`;
+    const container=document.getElementById("discoverApps");
 
+    if(!filtered.length){
+        container.innerHTML=`
+        <div class="empty" style="grid-column:1/-1">
+            ${icon("search-x")}
+            <h3>Nic jsme nenašli</h3>
+            <p>Zkus jiné hledané slovo nebo kategorii.</p>
+        </div>`;
+    }else{
+        container.innerHTML=filtered.map(appCard).join("");
+    }
     refreshIcons();
 }
 
-function setFilter(category,button){
-    currentFilter=category;
-
-    document.querySelectorAll(".filter").forEach(el=>el.classList.remove("active"));
+function setFilter(filter,button){
+    currentFilter=filter;
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
     button.classList.add("active");
-
     renderDiscover();
 }
 
-function filterCategory(category){
-    currentFilter=category;
-    currentSearch="";
-    document.getElementById("searchInput").value="";
-
-    go("discover");
-
-    document.querySelectorAll(".filter").forEach(button=>{
-        button.classList.toggle("active",button.textContent.trim()===category);
-    });
-}
-
 function globalSearch(){
-    currentSearch=document.getElementById("searchInput").value;
-
-    if(currentPage!=="discover"){
-        go("discover");
-    }else{
-        renderDiscover();
-    }
-}
-
-function getLibrary(){
-    try{
-        return JSON.parse(localStorage.getItem("sirtros_library")||"[]");
-    }catch{
-        return [];
-    }
-}
-
-function saveLibrary(list){
-    localStorage.setItem("sirtros_library",JSON.stringify(list));
-}
-
-function isSaved(id){
-    return getLibrary().includes(id);
-}
-
-function toggleLibrary(id){
-    let list=getLibrary();
-
-    if(list.includes(id)){
-        list=list.filter(item=>item!==id);
-        showToast("Aplikace byla odebrána z knihovny.");
-    }else{
-        list.push(id);
-        showToast("Aplikace byla přidána do knihovny.");
-    }
-
-    saveLibrary(list);
-
-    if(currentPage==="library")renderLibrary();
-    if(currentPage==="detail")renderDetail(id);
-}
-
-function renderLibrary(){
-    const list=getLibrary();
-    const savedApps=apps.filter(app=>list.includes(app.id));
-
-    document.getElementById("libraryCount").textContent=savedApps.length+" uložených aplikací";
-
-    const container=document.getElementById("libraryContent");
-
-    if(!savedApps.length){
-        container.innerHTML=`
-        <div class="empty">
-            <i data-lucide="library"></i>
-            <h3>Tvoje knihovna je prázdná</h3>
-            <p>Otevři si aplikaci a přidej ji do své knihovny.</p>
-            <button class="primary-btn" onclick="go('discover')">
-                <i data-lucide="compass"></i> Objevovat aplikace
-            </button>
-        </div>`;
-    }else{
-        container.innerHTML=`<div class="app-grid">${savedApps.map(createCard).join("")}</div>`;
-    }
-
-    refreshIcons();
+    go("discover");
+    renderDiscover();
 }
 
 function openDetail(id){
-    go("detail");
-    renderDetail(id);
-}
-
-function renderDetail(id){
-    const app=apps.find(item=>item.id===id);
+    const app=getApp(id);
     if(!app)return;
 
-    const saved=isSaved(id);
+    const container=document.getElementById("detailContent");
 
-    document.getElementById("detailContent").innerHTML=`
-    <div class="detail-hero">
-        <div class="detail-icon ${app.color}">
-            <i data-lucide="${app.icon}"></i>
-        </div>
-
-        <div class="detail-info">
-            <div class="eyebrow">${app.category} · Windows</div>
-            <h1>${app.name}</h1>
-            <p>${app.description}</p>
-
-            <div class="detail-actions">
-                <button class="primary-btn" onclick="startDownload('${app.id}')">
-                    <i data-lucide="download"></i>
-                    ${app.id==="drive"?"Otevřít stránku hry":"Stáhnout"}
-                </button>
-
-                <button class="secondary-btn" onclick="toggleLibrary('${app.id}')">
-                    <i data-lucide="${saved?"bookmark-check":"bookmark-plus"}"></i>
-                    ${saved?"V knihovně":"Přidat do knihovny"}
-                </button>
+    container.innerHTML=`
+        <div class="detail-hero">
+            <div class="detail-icon ${app.color}">
+                ${icon(app.icon)}
             </div>
-        </div>
-    </div>
-
-    <div class="detail-layout">
-        <div>
-            <div class="detail-panel">
-                <h2>O aplikaci</h2>
-                <p>${app.longDescription}</p>
-            </div>
-
-            <div class="detail-panel">
-                <h2>Informace</h2>
+            <div class="detail-info">
+                <div class="eyebrow">${app.category} · Windows</div>
+                <h1>${app.name}</h1>
                 <p>${app.description}</p>
+                <div class="detail-meta">
+                    <span>${icon("hard-drive")} ${app.size}</span>
+                    <span>${icon("package")} ${app.type}</span>
+                    <span>${icon("monitor")} Windows</span>
+                    <span>${icon("check-circle")} Dostupné</span>
+                </div>
+                <div class="detail-actions">
+                    <button class="primary-btn" onclick="startDownload('${app.id}')">
+                        ${icon("download")} Stáhnout
+                    </button>
+                    <button class="secondary-btn" onclick="addToLibrary('${app.id}')">
+                        ${icon("bookmark-plus")} Přidat do knihovny
+                    </button>
+                    ${app.website?`<button class="secondary-btn" onclick="openWebsite('${app.id}')">${icon("external-link")} Web projektu</button>`:""}
+                </div>
             </div>
         </div>
 
-        <div>
-            <div class="detail-panel">
-                <h2>Podrobnosti</h2>
-
-                <div class="info-row"><span>Název</span><strong>${app.name}</strong></div>
-                <div class="info-row"><span>Vývojář</span><strong>SirTros</strong></div>
-                <div class="info-row"><span>Platforma</span><strong>Windows</strong></div>
-                <div class="info-row"><span>Typ souboru</span><strong>${app.type}</strong></div>
-                <div class="info-row"><span>Velikost</span><strong>${app.size}</strong></div>
-                ${app.installedSize?`<div class="info-row"><span>Po rozbalení</span><strong>${app.installedSize}</strong></div>`:""}
-                <div class="info-row"><span>Stav</span><strong style="color:var(--green)">${app.status}</strong></div>
+        <div class="description-panel">
+            <h3>O aplikaci</h3>
+            <p>${app.longDescription}</p>
+            ${app.installedSize?`<p style="margin-top:10px">Velikost po rozbalení: ${app.installedSize}</p>`:""}
+            <div class="safety-note">
+                ${icon("shield-check")}
+                <div>${app.safety}</div>
             </div>
         </div>
-    </div>`;
 
-    refreshIcons();
-}
-
-function renderDownloads(){
-    document.getElementById("downloadList").innerHTML=apps.map(app=>`
-    <div class="download-item">
-        <div class="download-mini ${app.color}">
-            <i data-lucide="${app.icon}"></i>
+        <div class="screenshot-section">
+            <h3>Screenshots</h3>
+            <div class="screenshot-grid">
+                <button class="screenshot" onclick="showImage('${app.screenshot}')">
+                    <img src="${app.screenshot}" alt="Screenshot ${app.name}"
+                         onerror="this.parentElement.style.display='none'">
+                </button>
+            </div>
+            ${app.screenshotExternal?`
+                <p style="color:var(--muted);font-size:11px;margin-top:12px">
+                    Screenshot je načítán z webu SirTros Drive.
+                    <a href="${app.website}" target="_blank" rel="noopener" style="color:var(--orange)">Otevřít web projektu</a>
+                </p>`:""}
         </div>
+    `;
 
-        <div class="download-info">
-            <strong>${app.name}</strong>
-            <p>Windows · ${app.type} · ${app.size}</p>
-        </div>
-
-        <button onclick="startDownload('${app.id}')">
-            ${app.id==="drive"?"Otevřít":"Stáhnout"}
-        </button>
-    </div>`).join("");
-
+    go("detail");
     refreshIcons();
 }
 
 function startDownload(id){
-    const app=apps.find(item=>item.id===id);
+    const app=getApp(id);
     if(!app)return;
 
-    showToast(app.id==="drive"?"Otevírám stránku SirTros Drive...":"Otevírám instalační soubor...");
+    const downloads=JSON.parse(localStorage.getItem("sirtros_downloads")||"[]");
+    downloads.unshift({
+        id:app.id,
+        date:new Date().toLocaleString("cs-CZ")
+    });
+    localStorage.setItem("sirtros_downloads",JSON.stringify(downloads.slice(0,30)));
 
-    setTimeout(()=>{
-        window.open(app.download,"_blank","noopener");
-    },350);
+    window.open(app.download,"_blank","noopener");
+    showToast("Otevírám odkaz ke stažení: "+app.name);
 }
 
-let toastTimer;
+function addToLibrary(id){
+    const library=JSON.parse(localStorage.getItem("sirtros_library")||"[]");
 
-function showToast(message){
-    const toast=document.getElementById("toast");
+    if(library.includes(id)){
+        showToast("Tato aplikace už je v knihovně.");
+        return;
+    }
 
-    document.getElementById("toastText").textContent=message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },2700);
+    library.push(id);
+    localStorage.setItem("sirtros_library",JSON.stringify(library));
+    showToast("Přidáno do knihovny.");
 }
 
-renderFeatured();
+function removeFromLibrary(id){
+    let library=JSON.parse(localStorage.getItem("sirtros_library")||"[]");
+    library=library.filter(x=>x!==id);
+    localStorage.setItem("sirtros_library",JSON.stringify(library));
+    renderLibrary();
+    showToast("Odebráno z knihovny.");
+}
+
+function renderLibrary(){
+    const library=JSON.parse(localStorage.getItem("sirtros_library")||"[]");
+    const container=document.getElementById("libraryList");
+    const selected=apps.filter(a=>library.includes(a.id));
+
+    if(!selected.length){
+        container.innerHTML=`
+            <div class="empty">
+                ${icon("bookmark")}
+                <h3>Knihovna je zatím prázdná</h3>
+                <p>Otevři detail aplikace a přidej si ji do knihovny.</p>
+                <button class="primary-btn" onclick="go('discover')">Objevovat aplikace</button>
+            </div>`;
+    }else{
+        container.innerHTML=selected.map(app=>`
+            <div class="list-item">
+                <div class="list-icon">${icon(app.icon)}</div>
+                <div class="list-info">
+                    <strong>${app.name}</strong>
+                    <small>${app.category} · Windows · ${app.size}</small>
+                </div>
+                <button onclick="openDetail('${app.id}')">Detail</button>
+                <button onclick="removeFromLibrary('${app.id}')">Odebrat</button>
+            </div>
+        `).join("");
+    }
+    refreshIcons();
+}
+
+function renderDownloads(){
+    const downloads=JSON.parse(localStorage.getItem("sirtros_downloads")||"[]");
+    const container=document.getElementById("downloadList");
+
+    if(!downloads.length){
+        container.innerHTML=`
+            <div class="empty">
+                ${icon("download")}
+                <h3>Zatím žádné stahování</h3>
+                <p>Jakmile otevřeš odkaz ke stažení aplikace, objeví se zde.</p>
+                <button class="primary-btn" onclick="go('discover')">Najít aplikace</button>
+            </div>`;
+    }else{
+        container.innerHTML=downloads.map(item=>{
+            const app=getApp(item.id);
+            if(!app)return "";
+            return `
+                <div class="list-item">
+                    <div class="list-icon">${icon(app.icon)}</div>
+                    <div class="list-info">
+                        <strong>${app.name}</strong>
+                        <small>${item.date} · ${app.size} · ${app.type}</small>
+                    </div>
+                    <button onclick="startDownload('${app.id}')">Stáhnout znovu</button>
+                </div>`;
+        }).join("");
+    }
+    refreshIcons();
+}
+
+function showImage(src){
+    const modal=document.getElementById("imageModal");
+    document.getElementById("modalImage").src=src;
+    modal.classList.add("show");
+}
+
+function closeImage(event){
+    if(event&&event.target!==document.getElementById("imageModal"))return;
+    document.getElementById("imageModal").classList.remove("show");
+}
+
+function openWebsite(id){
+    const app=getApp(id);
+    if(app&&app.website)window.open(app.website,"_blank","noopener");
+}
+
+function logoClick(){
+    logoClicks++;
+    if(logoClicks===1)showToast("SirTros AppStore");
+    if(logoClicks===3)showToast("Ještě jednou...");
+    if(logoClicks>=7){
+        logoClicks=0;
+        showSecret();
+    }
+}
+
+function showSecret(){
+    document.getElementById("secretScreen").classList.add("show");
+    refreshIcons();
+}
+
+function closeSecret(){
+    document.getElementById("secretScreen").classList.remove("show");
+}
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        document.getElementById("imageModal").classList.remove("show");
+        closeSecret();
+    }
+
+    if(event.key===konami[konamiIndex]){
+        konamiIndex++;
+        if(konamiIndex===konami.length){
+            konamiIndex=0;
+            showSecret();
+        }
+    }else{
+        konamiIndex=0;
+    }
+});
+
+renderHome();
 renderDiscover();
-renderDownloads();
 refreshIcons();
 </script>
-
 </body>
 </html>
